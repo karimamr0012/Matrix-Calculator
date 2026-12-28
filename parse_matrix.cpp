@@ -20,13 +20,17 @@ Matrix parseMatrix(string s)
     s = s.substr(1, n - 2);
 
     // 3) cut the text at every ;
-    vector<string> rowText;
+    string rowText[100];        // at most 100 rows
+    int r = 0;                  // how many rows we have
     string row = "";
     for (int i = 0; i < (int)s.length(); i++)
     {
         if (s[i] == ';')
         {
-            rowText.push_back(row);
+            if (r == 99)        // keep the last place for the last row
+                error();
+            rowText[r] = row;
+            r++;
             row = "";
         }
         else
@@ -34,10 +38,10 @@ Matrix parseMatrix(string s)
             row = row + s[i];
         }
     }
-    rowText.push_back(row);     // the last row has no ; after it
+    rowText[r] = row;           // the last row has no ; after it
+    r++;
 
     // 4) find the size and check the limits
-    int r = rowText.size();
     int c = countNumbers(rowText[0]);
     if (r > 100 || c > 100 || c == 0)
         error();
